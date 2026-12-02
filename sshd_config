@@ -1,0 +1,28 @@
+# Network & Port
+Port 4242
+ListenAddress 127.0.0.1
+
+# Authentication
+PermitRootLogin no
+PubkeyAuthentication yes
+PasswordAuthentication yes
+PermitEmptyPasswords no
+KbdInteractiveAuthentication no
+UsePAM no
+MaxAuthTries 3
+LoginGraceTime 30
+
+# Forwarding & Tunneling
+AllowAgentForwarding no
+AllowTcpForwarding no
+X11Forwarding no
+PermitTunnel no
+
+# Session & Logging
+ClientAliveInterval 300
+ClientAliveCountMax 2
+UseDNS no
+LogLevel VERBOSE
+
+# Subsystem (Adjust path if using Alpine vs. Debian/Ubuntu)
+Subsystem sftp internal-sftp

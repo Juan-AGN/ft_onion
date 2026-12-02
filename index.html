@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        html {
+            background: #f7e6e6;
+            background: radial-gradient(circle,rgb(43, 43, 41) 0%, rgba(0, 0, 0, 1) 100%);
+            overflow:hidden;
+        }
+
+        body {
+            margin:0;
+        }
+
+        #box {
+            background-color: black;
+            width: 87vw;
+            height: 87vw;
+            margin-top: 5vw;
+            margin: auto;
+            border-radius: 400px;
+            display: grid;
+            grid-template-columns: repeat(3, 29vw);
+            grid-template-rows: repeat(3, 29vw);
+            transition-duration: 2s;
+        }
+
+        .score {
+            position: fixed;
+            left: 1vw;
+            top: 1vw;
+            text-align: center;
+            transition: 1s;
+            width: 15vw;
+            height: 15vw;
+            left: 1vw;
+            color: #c2c2c2;
+        }
+
+        .score p {
+            text-decoration: underline;
+            font-size: 5vw;
+            top: 1vw;
+            margin: none;
+            padding: none;
+            height: 0;
+        }
+
+        .score div {
+            text-align: center;
+            color: #6c6c6c;
+            font-size: 5vw;
+            transition: 1s;
+        }
+
+        .innerbox {
+            /*background-color: rgb(176, 176, 176);
+            border: 0.5vw grey solid;*/
+            width: 30vw;
+            height: 30vw;
+            border-radius: 400px;
+            text-align: center;
+            align-content: center;
+            transition-duration: 2s;
+            font-size: 100px;
+            background-image: url("https://pngimg.com/d/gear_PNG12.png");
+            background-repeat:no-repeat;
+            background-size: cover;
+        }
+
+        #b1 {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        #b2 {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        #b3 {
+            grid-column: 2;
+            grid-row: 3;
+        }
+
+        #b4 {
+            grid-column: 3;
+            grid-row: 2;
+            background-image: url("https://pngimg.com/d/gear_PNG12.png");
+            filter: saturate(0) invert(0%) sepia(200%);
+        }
+
+        #b4s {
+            grid-column: 3;
+            grid-row: 2;
+            background-image: url("https://pngimg.com/d/gear_PNG12.png");
+            filter: saturate(500) invert(100%) opacity(0);
+            z-index: 5;
+        }
+
+        #b5 {
+            grid-column: 2;
+            grid-row: 2;
+            border-radius: 40px;
+            /*background-color: grey;
+            border: 0.1vw rgb(176, 176, 176) solid;*/
+            background-image: url("https://pngimg.com/d/gear_PNG12.png");
+            font-size: 30px;
+            transform: rotate(3deg);
+        }
+
+        @media screen and (min-width: 100vh) {
+            #box {
+                width: 87vh;
+                height: 87vh;
+                margin-top: 5vh;
+                grid-template-columns: repeat(3, 28vh);
+                grid-template-rows: repeat(3, 28vh);
+            }
+
+            .innerbox {
+                /*background-color: rgb(176, 176, 176);
+                border: 0.5vh grey solid;*/
+                width: 30vh;
+                height: 30vh;
+            }
+
+            .score {
+                left: 1vh;
+                transition: 0.5s;
+                width: 15vh;
+                height: 15vh;
+                top: 1vh;
+                color: #c2c2c2;
+            }
+
+            .score p {
+                text-decoration: underline;
+                font-size: 5vh;
+                margin: none;
+                padding: none;
+                height: 0vh;
+            }
+
+            .score div {
+                text-align: center;
+                color: #6c6c6c;
+                font-size: 5vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        let rotation = 10;
+        let base_fontsize = 30;
+        let fontsize = 200;
+        let id = 0;
+        let flag = 0;
+        let count = rotation;
+        let score = 0;
+
+        let strength = 30;
+        let cooldown = 100;
+
+        function rotate()
+        {
+            console.log("a");
+            let html1 = document.getElementById("box");
+            let html2 = document.getElementById("b1");
+            let html3 = document.getElementById("b2");
+            let html4 = document.getElementById("b3");
+            let html5 = document.getElementById("b4");
+            let html6 = document.getElementById("b5");
+            let html5s = document.getElementById("b4s");
+            let htmls = document.getElementById("scorep");
+
+            html1.style.transform  = `rotate(${rotation}deg)`;
+            html2.style.transform  = `rotate(${rotation}deg)`;
+            html3.style.transform  = `rotate(${rotation}deg)`;
+            html4.style.transform  = `rotate(${rotation}deg)`;
+            html5.style.transform  = `rotate(${rotation}deg)`;
+            html5s.style.transform  = `rotate(${rotation}deg)`;
+            html6.style.transform  = `rotate(-${rotation - 3}deg)`;
+            if (count > 360)
+            {
+                count = 0;
+                score ++;
+                htmls.innerHTML = `${score}`;
+                htmls.style.color = `#fefefeff`;
+                htmls.style.transform  = `rotate(60deg)`;
+            }
+            else if (count > 60)
+                htmls.style.color = `#6c6c6c`;
+            else if (count > 10)
+                    htmls.style.transform  = `rotate(0deg)`;
+            count += strength;
+            rotation += strength;
+        }
+
+        function check()
+        {
+            var element = document.querySelector('#b4s');;
+
+            if (element.matches(':hover'))
+            {
+                flag = 1;
+                rotate();
+                setTimeout(function() {
+                    check();
+                }, cooldown);
+            }
+            else
+            {
+                let html5s = document.getElementById("b4s");
+                let htmls = document.getElementById("scorep");
+
+                htmls.style.color = `#fefefeff`;
+                htmls.style.transform  = `rotate(0deg)`;
+                html5s.style.filter= "saturate(500) invert(100%) opacity(30%)";
+                setTimeout(function() {
+                    let html5s = document.getElementById("b4s");
+
+                    html5s.style.filter= "saturate(500) invert(100%) opacity(0%)";
+                    setTimeout(function() {
+                        let htmls = document.getElementById("scorep");
+
+                        htmls.style.color = `#6c6c6c`;
+                        htmls.innerHTML = `0`;
+
+                        count = 0;
+                        score = 0;
+                        flag = 0;
+                    }, 1000);
+                }, 1000);
+            }
+
+        }
+
+        window.onload = function() {
+            let html5s = document.getElementById("b4s");
+
+            html5s.onclick = function() {
+                if (flag == 0)
+                {
+                    setTimeout(function() {
+                        check();
+                    }, cooldown);
+                }
+            }
+        }
+    </script>
+    <div class="score" id="scoreb">
+        <p>Score</p>
+        <div id="scorep">0</div>
+    </div>
+    <div id="box">
+        <div class="innerbox" id="b1"></div>
+        <div class="innerbox" id="b2"></div>
+        <div class="innerbox" id="b3"></div>
+        <div class="innerbox" id="b4"></div>
+        <div class="innerbox" id="b5"></div>
+        <div class="innerbox" id="b4s"></div>
+    </div>  
+
+</body>
+</html>
